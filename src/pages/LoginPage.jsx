@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import LoginIllustration from '../components/auth/LoginIllustration';
 import nirmaanLogo from '../assets/nirmaan_logo.png';
@@ -13,13 +13,6 @@ export default function LoginPage() {
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e) => setMousePos({ x: e.clientX, y: e.clientY });
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   const toggleMode = () => {
     setIsLoginMode((prev) => !prev);
@@ -65,8 +58,6 @@ export default function LoginPage() {
     <div className="login-container">
       <div className="login-illustration-pane">
         <LoginIllustration
-          mouseX={mousePos.x}
-          mouseY={mousePos.y}
           isPasswordFocused={isPasswordFocused}
           hasError={Boolean(errorMessage)}
         />
