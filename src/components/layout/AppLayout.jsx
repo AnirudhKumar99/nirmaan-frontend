@@ -10,7 +10,7 @@ import {
   IconPlus,
   IconUsers,
 } from '../icons/Icons';
-import LoginIllustration from '../auth/LoginIllustration';
+import CornerCharacters from '../illustrations/CornerCharacters';
 
 export default function AppLayout() {
   const navigate = useNavigate();
@@ -123,20 +123,7 @@ export default function AppLayout() {
         <Outlet context={{ setHeaderActions }} />
       </main>
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'fixed',
-          bottom: 0,
-          right: '1.25rem',
-          width: '148px',
-          zIndex: 40,
-          pointerEvents: 'none',
-          filter: 'drop-shadow(0 6px 14px rgba(30, 42, 42, 0.12))',
-        }}
-      >
-        <LoginIllustration compact />
-      </div>
+      <CornerCharacters />
     </div>
   );
 }
