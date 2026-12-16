@@ -152,10 +152,30 @@ const Rubble = ({ visible }) => {
   );
 };
 
-export default function LoginIllustration({ isPasswordFocused, hasError }) {
+export default function LoginIllustration({
+  isPasswordFocused = false,
+  hasError = false,
+  compact = false,
+}) {
   return (
-    <div className="login-illustration-container" style={{ position: 'relative', width: '100%', height: '100%', minHeight: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <svg viewBox="0 0 300 200" style={{ width: '100%', maxWidth: '750px', height: 'auto', overflow: 'visible' }}>
+    <div
+      className="login-illustration-container"
+      style={
+        compact
+          ? { width: '100%', height: 'auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }
+          : { position: 'relative', width: '100%', height: '100%', minHeight: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
+      }
+    >
+      <svg
+        viewBox={compact ? '0 30 200 170' : '0 0 300 200'}
+        style={{
+          width: '100%',
+          maxWidth: compact ? '150px' : '750px',
+          height: 'auto',
+          overflow: compact ? 'hidden' : 'visible',
+          display: 'block',
+        }}
+      >
         <defs>
           <style>
             {`
@@ -283,16 +303,20 @@ export default function LoginIllustration({ isPasswordFocused, hasError }) {
           <path d="M38,32 Q40,36 42,32" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" />
         </g>
 
-        <Rubble visible={hasError} />
+        {!compact && (
+          <>
+            <Rubble visible={hasError} />
 
-        {/* Rubble Sign */}
-        <g className="rubble-sign" style={{ transform: hasError ? 'translate(60px, 120px)' : 'translate(60px, 200px)', opacity: hasError ? 1 : 0 }}>
-          <rect x="85" y="40" width="10" height="40" fill="#654321" />
-          <rect x="0" y="0" width="180" height="40" rx="5" fill="#8B4513" />
-          <text x="90" y="25" fill="#fff" fontSize="13" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">
-            Wrong Password!
-          </text>
-        </g>
+            {/* Rubble Sign */}
+            <g className="rubble-sign" style={{ transform: hasError ? 'translate(60px, 120px)' : 'translate(60px, 200px)', opacity: hasError ? 1 : 0 }}>
+              <rect x="85" y="40" width="10" height="40" fill="#654321" />
+              <rect x="0" y="0" width="180" height="40" rx="5" fill="#8B4513" />
+              <text x="90" y="25" fill="#fff" fontSize="13" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">
+                Wrong Password!
+              </text>
+            </g>
+          </>
+        )}
 
         {/* Road Container */}
         <g>
